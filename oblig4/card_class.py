@@ -14,11 +14,4 @@ class Card:
     def __radd__(self, other):
         return self.value + other
 
-
-
-
-
 #def ace_value_check(self):
-
-
-
