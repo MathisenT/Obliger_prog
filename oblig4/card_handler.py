@@ -9,10 +9,10 @@ class Deck:
         for element in data:
             self.deck.append(Card(element, data[element]))
 
-    def draw(self):
+    def draw_card_from_deck(self):
         return self.deck.pop()
 
-    def shuffle(self):
+    def shuffle_deck(self):
         random.shuffle(self.deck)
 
 
@@ -22,7 +22,7 @@ class Card:
         self.value = value
 
     def __repr__(self):
-        return self.value
+        return self.type
 
     def __add__(self, other):
         return self.value + other.value
@@ -47,7 +47,5 @@ class Hand:
 
         return sum(self.hand)
 
-    def calculate_ace_value(self, card):
-        if card == 11 and sum(self.hand) + card >= 21:
 
 

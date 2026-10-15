@@ -1,15 +1,15 @@
-from card_handler import Card
+from card_handler import *
 
 class Player:
     def __init__(self, chips, bet):
         self.chips = chips
         self.bet = bet
-
-    def draw_card(self):
-        card =
-        self.hand.append()
+        self.hand = Hand()
 
 
 class Dealer:
-    def __init__(self, hand):
-        self.hand = []
+    def __init__(self):
+        self.hand = Hand()
+
+
+
