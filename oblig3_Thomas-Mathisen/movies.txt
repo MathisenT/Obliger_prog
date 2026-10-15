@@ -1,0 +1,11 @@
+---- ---- ---- ---- ---- ----
+---- --- Movie list! --- ----
+---- ---- ---- ---- ---- ----
+
+Inception - 2010' has a rating of 8.7
+Inside Out - 2015' has a rating of 8.1
+Con Air - 1997' has a rating of 6.9
+Fury - 2014' has a rating of 7.6
+Green Book - 2018' has a rating of 8.2
+Van Helsing - 2004' has a rating of 6.1
+Just Another 5-er - 2005' has a rating of 5
