@@ -38,6 +38,8 @@ class Hand:
     def add_card_to_hand(self, card):
         self.hand.append(card)
 
+    def get_hand_sum(self):
+        return sum(self.hand)
 
     def calculate_hand_value(self):
         for cards in self.hand:
@@ -46,6 +48,3 @@ class Hand:
                     cards.value = 1
 
         return sum(self.hand)
-
-
-
