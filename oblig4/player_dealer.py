@@ -8,9 +8,12 @@ class Player:
         self.bet = bet
         self.hand = Hand()
 
-    def chip_handler(self, chips):
+    def chip_handler(self, bust, push, win, bet, chips):
         total_chips = 1000
-        
+
+
+
+
 
 
 
