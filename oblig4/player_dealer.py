@@ -8,20 +8,25 @@ class Player:
         self.bet = bet
         self.hand = Hand()
 
+    def chip_handler(self, chips):
+        total_chips = 1000
+        
+
 
 
 
 class Dealer:
-    def __init__(self, type, value):
+    def __init__(self):
         self.hand = Hand()
-        self.card = Card(type, value)
 
     def dealer_add_to_hand(self, card):
+        if not self.hand.hand:
+            print(f"Dealer draws a card, face up.\n{card.type}")
+        else:
+            print("Dealer draws a card, face down")
         self.hand.add_card_to_hand(card)
 
-    def dealer_show_hand(self, card):
-        if sum(self.hand.get_hand_sum()) == 0:
-            print(f"Dealer draws a card, face up.\n{card.type}")
+
 
 
 

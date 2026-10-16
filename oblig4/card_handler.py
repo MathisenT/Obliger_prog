@@ -48,3 +48,5 @@ class Hand:
                     cards.value = 1
 
         return sum(self.hand)
+
+
