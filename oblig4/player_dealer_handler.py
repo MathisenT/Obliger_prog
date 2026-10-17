@@ -15,16 +15,17 @@ class Player:
 
     def bet(self, all_in=False):
         if not all_in:
-            player_bet = input("How much do you wish to bet?")
+
             while True:
-                if int(player_bet) and player_bet > 0:
+                player_bet = input("How much do you wish to bet?")
+                if int(player_bet) > 0:
                     player_bet = int(player_bet)
                     break
                 else:
-                    if int(player_bet) < 0:
-                        player_bet = input(f"Bet is too big.\nAvailable chips: {self.chips}")
-
-                player_bet = input("Bet must be a number. Try again: ")
+                    if (int(player_bet) - self.chips) < 0:
+                        print(f"Bet is too big.\nAvailable chips: {self.chips}")
+                        continue
+                print("Bet must be a number")
             self.chips = self.chips - player_bet
 
         else:
