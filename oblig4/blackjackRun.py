@@ -1,6 +1,6 @@
 from visuals import *
 from card_handler import *
-from player_dealer import*
+from player_dealer_handler import*
 
 
 def run_black_jack():
