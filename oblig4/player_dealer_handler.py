@@ -1,36 +1,42 @@
-from mimetypes import init
 
 from card_handler import *
 
 class Player:
     def __init__(self):
-        self.chips = input("What is the total value of your chips?: ")
+        user_input = input("What is the total value of your chips?: ")
         while True:
-            if self.chips.isdigit():
-                self.chips = int(self.chips)
+            if user_input.isdigit():
+                user_input = int(user_input)
                 break
-            self.chips = input("Value must be a number. Try again: ")
-
+            user_input = input("Value must be a number. Try again: ")
+        self.chips = user_input
         self.hand = Hand()
 
     def bet(self, all_in=False):
-        if not all_in:
-
-            while True:
-                player_bet = input("How much do you wish to bet?")
-                if int(player_bet) > 0:
-                    player_bet = int(player_bet)
-                    break
-                else:
-                    if (int(player_bet) - self.chips) < 0:
-                        print(f"Bet is too big.\nAvailable chips: {self.chips}")
-                        continue
-                print("Bet must be a number")
-            self.chips = self.chips - player_bet
+        if all_in:
+            player_bet = self.chips
+            self.chips -= player_bet
 
         else:
-            player_bet = self.chips
-            self.chips = self.chips - player_bet
+            while True:
+                player_bet = input("How much do you wish to bet?")
+                if player_bet.isdigit():
+                    player_bet = int(player_bet)
+                else:
+                    print("Bet must be a number.")
+                    continue
+
+                if player_bet > self.chips:
+                    print(f"Bet is too big.\nAvailable chips: {self.chips}")
+                    continue
+                elif player_bet == 0:
+                    print("Bet can't be zero.")
+                    continue
+                elif player_bet > 0:
+                    break
+            self.chips -= player_bet
+
+
 
         return player_bet
 
