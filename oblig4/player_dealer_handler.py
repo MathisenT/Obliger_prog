@@ -12,10 +12,12 @@ class Player:
         self.chips = user_input
         self.hand = Hand()
 
+
     def bet(self, all_in=False):
         if all_in:
             player_bet = self.chips
             self.chips -= player_bet
+
 
         else:
             while True:
@@ -36,15 +38,10 @@ class Player:
                     break
             self.chips -= player_bet
 
-
-
         return player_bet
 
-
-
-
-
-
+    def hit(self, deck):
+        self.hand.add_card_to_hand(deck.draw_card_from_deck())
 
 
 

@@ -1,11 +1,10 @@
 import random
-from card_class import Card
-import card_class as cs
+from oblig4.old.card_class import Card
 import json
 
 
 deck = []
-with open('deck_of_cards.json', 'r') as file:
+with open('../deck_of_cards.json', 'r') as file:
     data = json.load(file)
     for element in data:
         deck.append(Card(element, data[element]))
