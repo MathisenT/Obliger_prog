@@ -12,7 +12,6 @@ class Player:
         self.chips = user_input
         self.hand = Hand()
 
-
     def bet(self, all_in=False):
         if all_in:
             player_bet = self.chips
@@ -31,9 +30,11 @@ class Player:
                 if player_bet > self.chips:
                     print(f"Bet is too big.\nAvailable chips: {self.chips}")
                     continue
+
                 elif player_bet == 0:
                     print("Bet can't be zero.")
                     continue
+
                 elif player_bet > 0:
                     break
             self.chips -= player_bet
