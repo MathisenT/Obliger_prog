@@ -20,6 +20,7 @@ def run_black_jack():
 
     player = Player(player_chips)
 
+
     while True:
         player_bet = input("How much do you wish to bet?")
         if player_bet.isdigit():

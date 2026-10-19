@@ -12,6 +12,7 @@ class Player:
             self.chips -= player_bet
 
 
+
         else:
             while True:
                 player_bet = input("How much do you wish to bet?")
