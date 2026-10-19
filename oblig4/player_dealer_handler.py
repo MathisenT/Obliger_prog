@@ -2,17 +2,11 @@
 from card_handler import *
 
 class Player:
-    def __init__(self):
-        user_input = input("What is the total value of your chips?: ")
-        while True:
-            if user_input.isdigit():
-                user_input = int(user_input)
-                break
-            user_input = input("Value must be a number. Try again: ")
+    def __init__(self, user_input):
         self.chips = user_input
         self.hand = Hand()
 
-    def bet(self, all_in=False):
+    def bet(self, bet, all_in=False):
         if all_in:
             player_bet = self.chips
             self.chips -= player_bet
@@ -60,7 +54,8 @@ class Dealer:
 
 
 
-
+    def get_dealer_hand(self):
+        return sum(self.hand.hand)
 
 
 
