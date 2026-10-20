@@ -9,21 +9,23 @@ def run_black_jack():
 
     deck = Deck()
     dealer = Dealer()
+    player_name = input("\n\t\t$$-- Hello! What is your name?: ")
+    print(f"\t\t$$-- Welcome to the table, {player_name}.")
+    print("______________$______________________________$________________")
+    print("______________$______________________________$________________")
+    player_chips = input("\nWhat is the total value of your chips, today?: ")
+    print("\n$$--   Very well. Good luck!   --$$\n$$--     All players ready     --$$\n")
 
     while True:
-        player_name = input("Hello! What is your name?: ")
-        player_chips = input(f"Welcome to the table, {player_name}.\nWhat is the total value of your chips, today?: ")
         if player_chips.isdigit():
             player_chips = int(player_chips)
             break
-        print("Value must be a number. Try again")
-
+        player_chips = input("Value must be a number. Try again: ")
 
     player = Player(player_chips)
 
-
     while True:
-        player_bet = input("How much do you wish to bet?")
+        player_bet = input("Place your bet: ")
         if player_bet.isdigit():
             player_bet = int(player_bet)
         else:
@@ -31,7 +33,7 @@ def run_black_jack():
             continue
 
         if player_bet > player.chips:
-            print(f"Bet is too big.\nAvailable chips: {player.chips}")
+            print(f"Bet is too big.\nAvailable chips: {player.chips}\n")
             continue
 
         elif player_bet == 0:
@@ -41,14 +43,38 @@ def run_black_jack():
         elif player_bet > 0:
             break
 
+    # -------------------------
+    # DEALER SHUFFLE
+    # ------------------------
+    deck.shuffle_deck()
+    deck.shuffle_deck()
+    deck.shuffle_deck()
 
-    print(f"You bet {player_bet}. Good luck")
+
+    print(f"{player_name} bet {player_bet}. Good luck")
     player.bet(player_bet)
     print(player.hit(deck))
 
+    print("Your hand:")
     for card in player.hand.hand:
         print(card)
     print(player.chips)
+    print()
+
+    player.hit(deck)
+    player.hit(deck)
+    player.hit(deck)
+    player.hit(deck)
+    player.hit(deck)
+    player.hit(deck)
+    player.hit(deck)
+
+    print("Your hand:")
+    for card in player.hand.hand:
+        print(card)
+
+    print("Sum hand:")
+    print(player.hand.get_hand_sum())
 
 if __name__ == "__main__":
     run_black_jack()
