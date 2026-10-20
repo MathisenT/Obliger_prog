@@ -70,12 +70,13 @@ def run_black_jack():
     player.hit(deck)
 
     print("Your hand:")
-    cascade_num = 0
+    cascade_iterations = 0
     for card in player.hand.hand:
-        cascade_num += 1
+        cascade_iterations += 1
         cascade = "\t"
-        cascade = cascade * cascade_num
+        cascade = cascade * cascade_iterations
         print(f"{cascade}{card}")
+
 
     print("Sum hand:")
     print(player.hand.get_hand_sum())
