@@ -19,3 +19,22 @@ def player_draw_card_from_deck():
 
 player_hand = []
 active_deck = []
+
+"""while True:
+    player_bet = input("How much do you wish to bet?")
+    if player_bet.isdigit():
+        player_bet = int(player_bet)
+    else:
+        print("Bet must be a number.")
+        continue
+
+    if player_bet > self.chips:
+        print(f"Bet is too big.\nAvailable chips: {self.chips}")
+        continue
+
+    elif player_bet == 0:
+        print("Bet can't be zero.")
+        continue
+
+    elif player_bet > 0:
+        break"""

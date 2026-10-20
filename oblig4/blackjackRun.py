@@ -4,14 +4,15 @@ from player_dealer_handler import*
 import card_handler
 import player_dealer_handler
 
-
 def run_black_jack():
     banner()
+
     deck = Deck()
     dealer = Dealer()
 
     while True:
-        player_chips = input("What is the total value of your chips?:")
+        player_name = input("Hello! What is your name?: ")
+        player_chips = input(f"Welcome to the table, {player_name}.\nWhat is the total value of your chips, today?: ")
         if player_chips.isdigit():
             player_chips = int(player_chips)
             break
@@ -40,11 +41,14 @@ def run_black_jack():
         elif player_bet > 0:
             break
 
+
+    print(f"You bet {player_bet}. Good luck")
     player.bet(player_bet)
+    print(player.hit(deck))
 
-
-
-
+    for card in player.hand.hand:
+        print(card)
+    print(player.chips)
 
 if __name__ == "__main__":
     run_black_jack()

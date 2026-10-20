@@ -11,33 +11,20 @@ class Player:
             player_bet = self.chips
             self.chips -= player_bet
 
-
-
         else:
-            while True:
-                player_bet = input("How much do you wish to bet?")
-                if player_bet.isdigit():
-                    player_bet = int(player_bet)
-                else:
-                    print("Bet must be a number.")
-                    continue
+            self.chips -= bet
 
-                if player_bet > self.chips:
-                    print(f"Bet is too big.\nAvailable chips: {self.chips}")
-                    continue
+        return self.chips
 
-                elif player_bet == 0:
-                    print("Bet can't be zero.")
-                    continue
-
-                elif player_bet > 0:
-                    break
-            self.chips -= player_bet
-
-        return player_bet
 
     def hit(self, deck):
-        self.hand.add_card_to_hand(deck.draw_card_from_deck())
+        card = deck.draw_card_from_deck()
+        self.hand.add_card_to_hand(card)
+        return card
+
+
+
+
 
 
 
@@ -54,9 +41,6 @@ class Dealer:
 
 
 
-
     def get_dealer_hand(self):
         return sum(self.hand.hand)
-
-
 
