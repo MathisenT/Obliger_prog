@@ -74,7 +74,7 @@ def run_black_jack():
 
 
     print("Sum hand:")
-    print(player.playerhand.hand.get_hand_sum())
+    print(player.playerhand.get_hand_sum())
 
 if __name__ == "__main__":
     run_black_jack()
