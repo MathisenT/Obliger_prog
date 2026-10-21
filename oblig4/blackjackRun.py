@@ -56,22 +56,17 @@ def run_black_jack():
     print(player.hit(deck))
 
     print("Your hand:")
-    for card in player.hand.hand:
+    for card in player.playerhand.hand:
         print(card)
     print(player.chips)
     print()
 
     player.hit(deck)
     player.hit(deck)
-    player.hit(deck)
-    player.hit(deck)
-    player.hit(deck)
-    player.hit(deck)
-    player.hit(deck)
 
     print("Your hand:")
     cascade_iterations = 0
-    for card in player.hand.hand:
+    for card in player.playerhand.hand:
         cascade_iterations += 1
         cascade = "\t"
         cascade = cascade * cascade_iterations
@@ -79,7 +74,7 @@ def run_black_jack():
 
 
     print("Sum hand:")
-    print(player.hand.get_hand_sum())
+    print(player.playerhand.hand.get_hand_sum())
 
 if __name__ == "__main__":
     run_black_jack()
