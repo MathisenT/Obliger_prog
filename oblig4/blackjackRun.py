@@ -50,14 +50,13 @@ def run_black_jack():
     deck.shuffle_deck()
     deck.shuffle_deck()
 
-
+    print()
     print(f"{player_name} bet {player_bet}. Good luck")
     player.bet(player_bet)
-    print(player.hit(deck))
 
+    print(player.hit(deck))
     print("Your hand:")
-    for card in player.playerhand.hand:
-        print(card)
+
     print(player.chips)
     print()
 
@@ -65,12 +64,7 @@ def run_black_jack():
     player.hit(deck)
 
     print("Your hand:")
-    cascade_iterations = 0
-    for card in player.playerhand.hand:
-        cascade_iterations += 1
-        cascade = "\t"
-        cascade = cascade * cascade_iterations
-        print(f"{cascade}{card}")
+    player.show_hand()
 
 
     print("Sum hand:")

@@ -6,6 +6,14 @@ class Player:
         self.chips = user_input
         self.playerhand = Hand()
 
+    def show_hand(self):
+        cascade_iterations = 0
+        for card in self.playerhand.hand:
+            cascade_iterations += 1
+            cascade = "\t"
+            cascade = cascade * cascade_iterations
+            print(f"{cascade}{card}")
+
     def bet(self, bet, all_in=False):
         if all_in:
             player_bet = self.chips
