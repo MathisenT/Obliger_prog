@@ -32,8 +32,8 @@ def run_black_jack():
         another_hand = True
         while another_hand:
             all_in = False
-            print("To go all in, type 'all in'")
-            player_bet = input("$$ ---- Place your bet: ")
+            print("||-- To go all in, type 'all in' --||")
+            player_bet = input("$$-- Place your bet: ")
             print()
             if player_bet.lower() == "all in":
                 all_in = True
@@ -64,26 +64,36 @@ def run_black_jack():
             deck.shuffle_deck()
             deck.shuffle_deck()
 
-            print()
             if all_in == True:
-                print(f"{player_name} went all in, with {player.chips}. Good luck!")
+                print(f"{player_name} went all in, with {player.chips}.")
             else:
-                print(f"{player_name} bet {player_bet}. Good luck")
+                print(f"{player_name} bet  --{player_bet}--")
+
             player.bet(player_bet, all_in)
-
-            print(player.hit(deck))
-            print("Your hand:")
-
-            print(player.chips)
             print()
 
+            print("$$-- No more bets. Good luck! --$$")
+            print("     ---- Dealing cards ----")
+            print()
+            player.hit(deck)
+            player.show_hand()
+
+            dealer.add_to_hand(deck)
+            dealer.show_dealer_hand()
+            print()
+            dealer.add_to_hand(deck)
+            dealer.show_dealer_hand()
+            print()
+            dealer.add_to_hand(deck)
+            dealer.show_dealer_hand()
             player.hit(deck)
             player.hit(deck)
 
             print("Your hand:")
             player.show_hand()
 
-
+            print()
+            print()
             print("Sum hand:")
             print(player.playerhand.get_hand_sum())
 

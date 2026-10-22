@@ -1,3 +1,4 @@
+from turtledemo.round_dance import stop
 
 from card_handler import *
 
@@ -8,6 +9,7 @@ class Player:
 
     def show_hand(self):
         cascade_iterations = 0
+        print("Player hand:")
         for card in self.playerhand.hand:
             cascade_iterations += 1
             cascade = "\t"
@@ -37,13 +39,20 @@ class Dealer:
     def __init__(self):
         self.dealerhand = Hand()
 
-    def dealer_add_to_hand(self, card):
-        if not self.dealerhand.hand:
-            print(f"Dealer draws a card, face up.\n{card.type}")
-        else:
-            print("Dealer draws a card, face down")
+    def add_to_hand(self, deck):
+        card = deck.draw_card_from_deck()
         self.dealerhand.add_card_to_hand(card)
+        return card
 
+    def show_dealer_hand(self):
+        cascade_iterations = 1
+        print("Dealer hand:")
+        print("\tCARD FACE DOWN")
+        for card in self.dealerhand.hand[1:]:
+            cascade_iterations += 1
+            cascade = "\t"
+            cascade = cascade * cascade_iterations
+            print(f"{cascade}{card}")
 
 
     def get_dealer_hand(self):
