@@ -37,9 +37,11 @@ def run_black_jack():
         another_hand = True
         while another_hand:
             all_in = False
+            print("\t\t||--        Bets are now open        --||")
             print("\t\t||--   To go all in, type 'all in'   --||")
             time.sleep(2.3)
             print()
+            print(f" ____ {player_name} has {player.chips} chips available ____")
             player_bet = input("--  Place your bet: ")
             time.sleep(0.6)
             print()
@@ -73,9 +75,9 @@ def run_black_jack():
             deck.shuffle_deck()
 
             if all_in == True:
-                print(f"\t\t{player_name} went all in, with {player.chips}.")
+                print(f"\t\t$$--  {player_name} went all in, with {player.chips}.  --$$")
             else:
-                print(f"\t\t{player_name} bet  --{player_bet}--")
+                print(f"\t\t$$--  {player_name} bet  -{player_bet}-  --$$")
 
             player.bet(player_bet, all_in)
             print()
@@ -89,28 +91,13 @@ def run_black_jack():
             print("\t\t         ---- Dealing cards ----")
             print()
             time.sleep(2.3)
+
             deal_card_to_start(player, dealer, deck)
-            print()
-            print()
-
-            """dealer.add_to_hand(deck)
-            dealer.show_dealer_hand()
-            print()
-            dealer.add_to_hand(deck)
-            dealer.show_dealer_hand()
-            print()
-            dealer.add_to_hand(deck)
-            dealer.show_dealer_hand()
-            player.hit(deck)
-            player.hit(deck)
-
-            print("Your hand:")
-            player.show_hand()
 
             print()
             print()
-            print("Sum hand:")
-            print(player.playerhand.get_hand_sum())"""
+
+
 
 if __name__ == "__main__":
     run_black_jack()

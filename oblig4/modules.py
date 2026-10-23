@@ -19,7 +19,7 @@ def banner():
         ========================================================================
         """)
 def deal_card_to_start(player, dealer, deck):
-        print("\t\t   Dealer:                           Player:")
+        print(f"\t\t   Dealer:                           Player:")
         player_card1 = player.hit(deck)
         dealer.add_to_hand(deck)
         print(f"\t\tCARD FACE DOWN")
@@ -37,6 +37,7 @@ def deal_card_to_start(player, dealer, deck):
         print()
 
         dealer.show_dealer_hand_start()
+        print()
         print(f"Visible sum: {dealer_card2.value}")
         print()
 
@@ -44,6 +45,7 @@ def deal_card_to_start(player, dealer, deck):
         print()
 
         player.show_hand()
+        print()
         print(f"Sum: {player.get_player_hand()}")
         print()
 
