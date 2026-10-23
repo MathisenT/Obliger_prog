@@ -16,6 +16,9 @@ class Player:
             cascade = cascade * cascade_iterations
             print(f"{cascade}{card}")
 
+    def get_player_hand(self):
+        return sum(self.playerhand.hand)
+
     def bet(self, bet, all_in=False):
         if all_in:
             player_bet = self.chips
@@ -52,7 +55,19 @@ class Dealer:
             cascade = cascade * cascade_iterations
             print(f"{cascade}{card}")
 
+    def show_dealer_hand_start(self):
+        cascade_iterations = 1
+        print("Dealer hand:")
+        print("\tCARD FACE DOWN")
+        for card in self.dealerhand.hand[1:]:
+            cascade_iterations += 1
+            cascade = "\t"
+            cascade = cascade * cascade_iterations
+            print(f"{cascade}{card}")
 
     def get_dealer_hand(self):
         return sum(self.dealerhand.hand)
+
+    def get_dealer_hand_start(self):
+        return sum(self.dealerhand.hand[1:])
 

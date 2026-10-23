@@ -3,33 +3,49 @@ import player_dealer_handler
 import blackjackRun
 import time
 
+
+
 def banner():
-        print("\t  ╔══════════════════════════════════════════════════╗")
-        print("\t  ║                                                  ║")
-        print("\t  ║             ♠  B L A C K J A C K  ♠              ║")
-        print("\t  ║                                                  ║")
-        print("\t  ║                   ♥  ♦  ♣  ♠                     ║")
-        print("\t  ║                                                  ║")
-        print("\t  ║               WELCOME TO THE TABLE               ║")
-        print("\t  ║                                                  ║")
-        print("\t  ╚══════════════════════════════════════════════════╝")
-        print("______________$______________________________$________________")
-        print("______________$______________________________$________________")
+        print(r"""
+        ========================================================================
 
+         ██████╗ ██╗      █████╗  ██████╗██╗  ██╗     ██╗ █████╗  ██████╗██╗  ██╗
+         ██╔══██╗██║     ██╔══██╗██╔════╝██║ ██╔╝     ██║██╔══██╗██╔════╝██║ ██╔╝
+         ██████╔╝██║     ███████║██║     █████╔╝      ██║███████║██║     █████╔╝
+         ██╔══██╗██║     ██╔══██║██║     ██╔═██╗ ██   ██║██╔══██║██║     ██╔═██╗
+         ██████╔╝███████╗██║  ██║╚██████╗██║  ██╗╚█████╔╝██║  ██║╚██████╗██║  ██╗
+         ╚═════╝ ╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚════╝ ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
 
+        ========================================================================
+        """)
 def deal_card_to_start(player, dealer, deck):
-        print("   Dealer:                           Player:")
+        print("\t\t   Dealer:                           Player:")
         player_card1 = player.hit(deck)
         dealer.add_to_hand(deck)
-        print(f"CARD FACE DOWN")
+        print(f"\t\tCARD FACE DOWN")
         time.sleep(1.6)
-        print(f"                                  {player_card1}")
+        print(f"\t\t      |                           {player_card1}")
         time.sleep(1.6)
         player_card2 = player.hit(deck)
         dealer_card2 = dealer.add_to_hand(deck)
-        print(f"{dealer_card2}")
+        print(f"\t\t{dealer_card2}                          |")
         time.sleep(1.6)
-        print(f"                                  {player_card2}")
+        print(f"\t\t                                  {player_card2}")
+        time.sleep(1)
+        print()
+        print("================================================================================")
+        print()
+
+        dealer.show_dealer_hand_start()
+        print(f"Visible sum: {dealer_card2.value}")
+        print()
+
+        print("------")
+        print()
+
+        player.show_hand()
+        print(f"Sum: {player.get_player_hand()}")
+        print()
 
 
 

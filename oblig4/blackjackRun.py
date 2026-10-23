@@ -9,18 +9,17 @@ import modules
 def run_black_jack():
     banner()
 
-    player_name = input("\n\t\t$$-- Hello! What is your name?: ")
+    player_name = input("\n\t\t-- Hello! What is your name?: ")
     print(f"\t\t$$-- Welcome to the table, {player_name}.")
-
+    print("================================================================================")
     play_again = True
     while play_again:
 
         deck = Deck()
         dealer = Dealer()
 
-        print("______________$______________________________$________________")
-        print("______________$______________________________$________________")
-        player_chips = input("\nWhat is the total value of your chips, today?: ")
+
+        player_chips = input("\n-- What is the total value of your chips, today?: ")
         while True:
             if player_chips.isdigit():
                 player_chips = int(player_chips)
@@ -29,20 +28,20 @@ def run_black_jack():
 
         player = Player(player_chips)
         time.sleep(0.5)
-        print("$$--      Value recieved      --$$")
+        print("\t\t$$--      Value recieved      --$$")
         time.sleep(1.3)
-        print("\n$$--     All players ready     --$$\n")
+        print("\n\t\t$$--     All players ready     --$$\n")
         time.sleep(2)
 
 
         another_hand = True
         while another_hand:
             all_in = False
-            print("||-- To go all in, type 'all in' --||")
+            print("\t\t||--   To go all in, type 'all in'   --||")
             time.sleep(2.3)
             print()
-            player_bet = input("$$--  Place your bet: ")
-            time.sleep(1)
+            player_bet = input("--  Place your bet: ")
+            time.sleep(0.6)
             print()
             if player_bet.lower() == "all in":
                 all_in = True
@@ -54,15 +53,15 @@ def run_black_jack():
                 if player_bet.isdigit():
                     player_bet = int(player_bet)
                 else:
-                    print("$$-- Bet must be a number. --$$\n")
+                    print("\t\t$$-- Bet must be a number. --$$\n")
                     continue
 
                 if player_bet > player.chips:
-                    print(f"$$-- Bet is too big. --$$\nAvailable chips: {player.chips}\n")
+                    print(f"\t\t$$-- Bet is too big. --$$\nAvailable chips: {player.chips}\n")
                     continue
 
                 elif player_bet == 0:
-                    print("$$-- Bet can't be zero. --$$\n")
+                    print("\t\t$$-- Bet can't be zero. --$$\n")
                     continue
 
 
@@ -74,23 +73,26 @@ def run_black_jack():
             deck.shuffle_deck()
 
             if all_in == True:
-                print(f"{player_name} went all in, with {player.chips}.")
+                print(f"\t\t{player_name} went all in, with {player.chips}.")
             else:
-                print(f"{player_name} bet  --{player_bet}--")
+                print(f"\t\t{player_name} bet  --{player_bet}--")
 
             player.bet(player_bet, all_in)
             print()
 
+
             time.sleep(1.7)
-            print("$$-- No more bets. Good luck! --$$")
+            print("\t\t$$-- No more bets. Good luck! --$$")
             print()
-            print("           ---- Dealing cards ----")
+            print("================================================================================")
+            print()
+            print("\t\t         ---- Dealing cards ----")
             print()
             time.sleep(2.3)
             deal_card_to_start(player, dealer, deck)
+            print()
+            print()
 
-            dealer.show_dealer_hand()
-            player.show_hand()
             """dealer.add_to_hand(deck)
             dealer.show_dealer_hand()
             print()

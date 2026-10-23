@@ -69,3 +69,13 @@ print(show_hand)
 print(show_hand)
 print(show_hand)
 
+
+def show_dealer_hand_start(self):
+    cascade_iterations = 1
+    print("Dealer hand:")
+    print("\tCARD FACE DOWN")
+    for card in self.dealerhand.hand[1:]:
+        cascade_iterations += 1
+        cascade = "\t"
+        cascade = cascade * cascade_iterations
+        print(f"{cascade}{card}")
