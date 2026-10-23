@@ -26,7 +26,6 @@ class Player:
 
         return self.chips
 
-
     def hit(self, deck):
         card = deck.draw_card_from_deck()
         self.playerhand.add_card_to_hand(card)
@@ -47,8 +46,7 @@ class Dealer:
     def show_dealer_hand(self):
         cascade_iterations = 1
         print("Dealer hand:")
-        print("\tCARD FACE DOWN")
-        for card in self.dealerhand.hand[1:]:
+        for card in self.dealerhand.hand:
             cascade_iterations += 1
             cascade = "\t"
             cascade = cascade * cascade_iterations

@@ -1,8 +1,10 @@
-from visuals import *
+from modules import *
 from card_handler import *
 from player_dealer_handler import*
 import card_handler
 import player_dealer_handler
+import time
+import modules
 
 def run_black_jack():
     banner()
@@ -19,8 +21,6 @@ def run_black_jack():
         print("______________$______________________________$________________")
         print("______________$______________________________$________________")
         player_chips = input("\nWhat is the total value of your chips, today?: ")
-        print("\n$$--   Very well. Good luck!   --$$\n$$--     All players ready     --$$\n")
-
         while True:
             if player_chips.isdigit():
                 player_chips = int(player_chips)
@@ -28,12 +28,21 @@ def run_black_jack():
             player_chips = input("Value must be a number. Try again: ")
 
         player = Player(player_chips)
+        time.sleep(0.5)
+        print("$$--      Value recieved      --$$")
+        time.sleep(1.3)
+        print("\n$$--     All players ready     --$$\n")
+        time.sleep(2)
+
 
         another_hand = True
         while another_hand:
             all_in = False
             print("||-- To go all in, type 'all in' --||")
-            player_bet = input("$$-- Place your bet: ")
+            time.sleep(2.3)
+            print()
+            player_bet = input("$$--  Place your bet: ")
+            time.sleep(1)
             print()
             if player_bet.lower() == "all in":
                 all_in = True
@@ -72,13 +81,17 @@ def run_black_jack():
             player.bet(player_bet, all_in)
             print()
 
+            time.sleep(1.7)
             print("$$-- No more bets. Good luck! --$$")
-            print("     ---- Dealing cards ----")
             print()
-            player.hit(deck)
-            player.show_hand()
+            print("           ---- Dealing cards ----")
+            print()
+            time.sleep(2.3)
+            deal_card_to_start(player, dealer, deck)
 
-            dealer.add_to_hand(deck)
+            dealer.show_dealer_hand()
+            player.show_hand()
+            """dealer.add_to_hand(deck)
             dealer.show_dealer_hand()
             print()
             dealer.add_to_hand(deck)
@@ -95,7 +108,7 @@ def run_black_jack():
             print()
             print()
             print("Sum hand:")
-            print(player.playerhand.get_hand_sum())
+            print(player.playerhand.get_hand_sum())"""
 
 if __name__ == "__main__":
     run_black_jack()
