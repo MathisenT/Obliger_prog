@@ -103,11 +103,13 @@ def run_black_jack():
 
 
             while True:
-                if player.get_player_hand() == 21:
+                if player.playerhand.hand[0] + player.playerhand.hand[1] == 21:
                     print("$$$$-- PLAYER BLACKJACK  --$$$$")
                     hit_or_stand = "S"
                     blackjack = True
                 else:
+                    print()
+                    print("===============================")
                     hit_or_stand = input("Hit or stand?: ")
 
                 if hit_or_stand.upper() == 'H':
@@ -125,21 +127,33 @@ def run_black_jack():
                     else:
                         continue
 
-                elif hit_or_stand.upper() == 'S':
-                    while True:
-                        time.sleep(1.5)
-                        dealer.add_to_hand(deck)
+                if hit_or_stand.upper() == 'S':
+                    dealer.show_dealer_hand()
+
+                    if dealer.get_dealer_hand() == 21:
                         print("===============================")
-                        print(f"DEALER draws {dealer.add_to_hand(deck)}")
+                        print("Dealer has BLACKJACK")
                         print("===============================")
-                        if dealer.get_dealer_hand() <= 16:
-                            continue
-                        elif dealer.get_dealer_hand() >= 17:
-                            break
-                        elif dealer.get_dealer_hand() > 21:
+
+                    elif dealer.get_dealer_hand() >= 17:
+                        break
+
+                    elif dealer.get_dealer_hand() <= 16:
+                        while True:
                             time.sleep(1.5)
-                            print("============\nHouse BUST\n PLAYER wins!\n============\n")
-                            player.chips = int(player.chips) + (player_bet * 2)
+                            card = dealer.add_to_hand(deck)
+                            print("===============================")
+                            print(f"DEALER draws {card}")
+                            print("===============================")
+                            if dealer.get_dealer_hand() <= 16:
+                                continue
+                            elif dealer.get_dealer_hand() >= 17:
+                                break
+                            elif dealer.get_dealer_hand() > 21:
+                                time.sleep(1.5)
+                                print("============\nHouse BUST\n============\n")
+                                break
+
                 else:
                     print("-Invalid command.")
 
@@ -148,12 +162,40 @@ def run_black_jack():
                 print(player.show_hand())
                 print("-------------------------------")
                 print(dealer.show_dealer_hand())
+                if blackjack:
+                    player.chips = int(player.chips) + (player_bet * 4)
 
-                if player.get_player_hand() > dealer.get_dealer_hand():
+                elif player.get_player_hand() > dealer.get_dealer_hand():
                     print(f"Player WINS with {player.get_player_hand()}")
                     player.chips = int(player.chips) + (player_bet * 2)
                 else:
                     print(f"Dealer wins with {dealer.get_dealer_hand()}")
+
+                break
+
+            player.new_round()
+            dealer.new_round()
+            print()
+            print("===============================")
+            print()
+            print(f"You have {player.chips} chips left")
+            print("Do you wish to play another hand?")
+            print("================================================================")
+            print(f"[Y] Yes\t\t\t\t[N] No")
+            print("================================================================")
+            while True:
+                go_again = input("Y/N: ")
+                if go_again.upper() == "Y":
+                    break
+                if go_again.upper() == "N":
+                    print("===============================")
+                    print("$$--  Thanks for playing! Welcome back  --$$")
+                    play_again = False
+                    exit()
+                else:
+                    print("Invalid input.")
+                    print("-----")
+                    continue
 
 
 

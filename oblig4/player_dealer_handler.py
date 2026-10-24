@@ -34,6 +34,8 @@ class Player:
         self.playerhand.add_card_to_hand(card)
         return card
 
+    def new_round(self):
+        self.playerhand.hand.clear()
 
 
 
@@ -68,6 +70,6 @@ class Dealer:
     def get_dealer_hand(self):
         return self.dealerhand.get_hand_sum()
 
-    def get_dealer_hand_start(self):
-        return sum(self.dealerhand.hand[1:])
+    def new_round(self):
+        self.dealerhand.hand.clear()
 
