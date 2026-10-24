@@ -35,7 +35,8 @@ def run_black_jack():
 
 
         another_hand = True
-        while another_hand:
+        run = another_hand
+        while run:
             all_in = False
             print("\t\t||--        Bets are now open        --||")
             print("\t\t||--   To go all in, type 'all in'   --||")
@@ -102,7 +103,13 @@ def run_black_jack():
 
 
             while True:
-                hit_or_stand = input("Hit or stand?: ")
+                if player.get_player_hand() == 21:
+                    print("$$$$-- PLAYER BLACKJACK  --$$$$")
+                    hit_or_stand = "S"
+                    blackjack = True
+                else:
+                    hit_or_stand = input("Hit or stand?: ")
+
                 if hit_or_stand.upper() == 'H':
                     time.sleep(1.5)
                     print("===============================\n")
@@ -117,7 +124,8 @@ def run_black_jack():
                         break
                     else:
                         continue
-                if hit_or_stand.upper() == 'S':
+
+                elif hit_or_stand.upper() == 'S':
                     while True:
                         time.sleep(1.5)
                         dealer.add_to_hand(deck)
@@ -131,6 +139,9 @@ def run_black_jack():
                         elif dealer.get_dealer_hand() > 21:
                             time.sleep(1.5)
                             print("============\nHouse BUST\n PLAYER wins!\n============\n")
+                            player.chips = int(player.chips) + (player_bet * 2)
+                else:
+                    print("-Invalid command.")
 
                 print()
                 print("================================================================")
@@ -140,8 +151,11 @@ def run_black_jack():
 
                 if player.get_player_hand() > dealer.get_dealer_hand():
                     print(f"Player WINS with {player.get_player_hand()}")
+                    player.chips = int(player.chips) + (player_bet * 2)
                 else:
                     print(f"Dealer wins with {dealer.get_dealer_hand()}")
+
+
 
 
 

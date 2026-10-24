@@ -1,5 +1,5 @@
 from turtledemo.round_dance import stop
-
+import card_handler
 from card_handler import *
 
 class Player:
@@ -17,10 +17,7 @@ class Player:
             print(f"{cascade}{card}")
 
     def get_player_hand(self):
-        if self.playerhand.hand[0] + self.playerhand.hand[1] == 21:
-            return "BLACKJACK"
-        else:
-            return sum(self.playerhand.hand)
+        return self.playerhand.get_hand_sum()
 
     def bet(self, bet, all_in=False):
         if all_in:
@@ -69,7 +66,7 @@ class Dealer:
             print(f"{cascade}{card}")
 
     def get_dealer_hand(self):
-        return sum(self.dealerhand.hand)
+        return self.dealerhand.get_hand_sum()
 
     def get_dealer_hand_start(self):
         return sum(self.dealerhand.hand[1:])
