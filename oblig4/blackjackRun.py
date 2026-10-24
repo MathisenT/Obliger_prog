@@ -10,7 +10,7 @@ def run_black_jack():
     banner()
 
     player_name = input("\n\t\t-- Hello! What is your name?: ")
-    print(f"\t\t$$-- Welcome to the table, {player_name}.")
+    print(f"\t\t$$-- Welcome to the table, {player_name}  --$$")
     print("================================================================================")
     play_again = True
     while play_again:
@@ -95,7 +95,57 @@ def run_black_jack():
             deal_card_to_start(player, dealer, deck)
 
             print()
-            print()
+            time.sleep(1)
+            print("================================================================")
+            print(f"[H] Hit\t\t\t\t[S] Stand")
+            print("================================================================")
+
+
+            while True:
+                hit_or_stand = input("Hit or stand?: ")
+                if hit_or_stand.upper() == 'H':
+                    time.sleep(1.5)
+                    print("===============================\n")
+                    print(f"you draw {player.hit(deck)}\n")
+                    print("===============================")
+                    time.sleep(1.5)
+                    player.show_hand()
+                    if player.get_player_hand() > 21:
+                        time.sleep(1.5)
+                        print()
+                        print("============\nPLAYER BUST\nHouse wins\n============\n")
+                        break
+                    else:
+                        continue
+                if hit_or_stand.upper() == 'S':
+                    while True:
+                        time.sleep(1.5)
+                        dealer.add_to_hand(deck)
+                        print("===============================")
+                        print(f"DEALER draws {dealer.add_to_hand(deck)}")
+                        print("===============================")
+                        if dealer.get_dealer_hand() <= 16:
+                            continue
+                        elif dealer.get_dealer_hand() >= 17:
+                            break
+                        elif dealer.get_dealer_hand() > 21:
+                            time.sleep(1.5)
+                            print("============\nHouse BUST\n PLAYER wins!\n============\n")
+
+                print()
+                print("================================================================")
+                print(player.show_hand())
+                print("-------------------------------")
+                print(dealer.show_dealer_hand())
+
+                if player.get_player_hand() > dealer.get_dealer_hand():
+                    print(f"Player WINS with {player.get_player_hand()}")
+                else:
+                    print(f"Dealer wins with {dealer.get_dealer_hand()}")
+
+
+
+
 
 
 

@@ -8,8 +8,8 @@ class Player:
         self.playerhand = Hand()
 
     def show_hand(self):
-        cascade_iterations = 0
-        print("Player hand:")
+        cascade_iterations = -1
+        print(f"PLAYER\t\t\t\t\tTotal:{self.get_player_hand()}")
         for card in self.playerhand.hand:
             cascade_iterations += 1
             cascade = "\t"
@@ -17,7 +17,10 @@ class Player:
             print(f"{cascade}{card}")
 
     def get_player_hand(self):
-        return sum(self.playerhand.hand)
+        if self.playerhand.hand[0] + self.playerhand.hand[1] == 21:
+            return "BLACKJACK"
+        else:
+            return sum(self.playerhand.hand)
 
     def bet(self, bet, all_in=False):
         if all_in:
@@ -47,8 +50,8 @@ class Dealer:
         return card
 
     def show_dealer_hand(self):
-        cascade_iterations = 1
-        print("Dealer hand:")
+        cascade_iterations = -1
+        print(f"DEALER\t\t\t\t\tTOTAL: {self.get_dealer_hand()}")
         for card in self.dealerhand.hand:
             cascade_iterations += 1
             cascade = "\t"
@@ -56,9 +59,9 @@ class Dealer:
             print(f"{cascade}{card}")
 
     def show_dealer_hand_start(self):
-        cascade_iterations = 1
-        print("Dealer hand:")
-        print("\tCARD FACE DOWN")
+        cascade_iterations = 0
+        print(f"DEALER\t\t\t\t\tVisible: {self.dealerhand.hand[1].value}")
+        print("[card face down]")
         for card in self.dealerhand.hand[1:]:
             cascade_iterations += 1
             cascade = "\t"
