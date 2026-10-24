@@ -33,7 +33,7 @@ def deal_card_to_start(player, dealer, deck):
         print(f"\t\t                                  {player_card2}")
         time.sleep(1)
         print()
-        print("================================================================================")
+        print("================================================================")
         print()
 
         dealer.show_dealer_hand_start()
