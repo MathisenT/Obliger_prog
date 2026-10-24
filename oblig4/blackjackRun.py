@@ -108,7 +108,7 @@ def run_black_jack():
 
             while True:
                 if player.playerhand.hand[0] + player.playerhand.hand[1] == 21:
-                    print("$$$$-- PLAYER BLACKJACK  --$$$$")
+                    print("$$$$--  PLAYER BLACKJACK  --$$$$")
                     hit_or_stand = "S"
                     blackjack = True
                 else:
@@ -140,23 +140,26 @@ def run_black_jack():
                         print("================================================================")
 
                     elif dealer.get_dealer_hand() >= 17:
-                        break
+                        pass
 
                     elif dealer.get_dealer_hand() <= 16:
                         while True:
                             time.sleep(1.5)
                             card = dealer.add_to_hand(deck)
                             print("================================================================")
-                            print(f"DEALER draws {card}")
+                            print(f"DEALER draws {card} - total: {dealer.get_dealer_hand()}")
                             print("================================================================")
                             if dealer.get_dealer_hand() <= 16:
                                 continue
-                            elif dealer.get_dealer_hand() >= 17:
-                                break
                             elif dealer.get_dealer_hand() > 21:
                                 time.sleep(1.5)
                                 print("============\nHouse BUST\nPlayer wins\n============\n")
+                                time.sleep(1.5)
                                 break
+
+                            elif dealer.get_dealer_hand() >= 17:
+                                pass
+
 
                 else:
                     print("-Invalid command.")
@@ -164,10 +167,10 @@ def run_black_jack():
                 print()
                 print()
                 time.sleep(1.5)
-                print(player.show_hand())
+                player.show_hand()
                 print("-------------------------------")
                 time.sleep(1.5)
-                print(dealer.show_dealer_hand())
+                dealer.show_dealer_hand()
                 print()
                 print("==================")
                 time.sleep(1.5)
