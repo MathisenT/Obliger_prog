@@ -15,9 +15,6 @@ def run_black_jack():
     play_again = True
     while play_again:
 
-
-
-
         player_chips = input("\n-- What is the total value of your chips, today?: ")
         while True:
             if player_chips.isdigit():
@@ -25,6 +22,8 @@ def run_black_jack():
                 break
             player_chips = input("Value must be a number. Try again: ")
 
+        dealer = Dealer()
+        player = Player(player_chips)
 
         time.sleep(0.5)
         print("\t\t$$--      Value recieved      --$$")
@@ -37,11 +36,10 @@ def run_black_jack():
         run = another_hand
         while run:
             deck = Deck()
-            dealer = Dealer()
-            player = Player(player_chips)
+
 
             all_in = False
-
+            print("-----------------------------------------------------------------")
             print("\t\t||--        Bets are now open        --||")
             print("\t\t||--   To go all in, type 'all in'   --||")
             time.sleep(2.3)
@@ -53,24 +51,23 @@ def run_black_jack():
             if player_bet.lower() == "all in":
                 all_in = True
 
-            elif int(player_bet) == player.chips:
-                all_in = True
+            elif player_bet.isdigit():
+                player_bet = int(player_bet)
 
             else:
-                if player_bet.isdigit():
-                    player_bet = int(player_bet)
-                else:
-                    print("\t\t$$-- Bet must be a number. --$$\n")
-                    continue
+                print("\t\t$$-- Bet must be a number. --$$\n")
+                continue
 
-                if player_bet > player.chips:
-                    print(f"\t\t$$-- Bet is too big. --$$\nAvailable chips: {player.chips}\n")
-                    continue
+            if player_bet > player.chips:
+                print(f"\t\t$$-- Bet is too big. --$$\nAvailable chips: {player.chips}\n")
+                continue
 
-                elif player_bet == 0:
-                    print("\t\t$$-- Bet can't be zero. --$$\n")
-                    continue
+            elif player_bet == 0:
+                print("\t\t$$-- Bet can't be zero. --$$\n")
+                continue
 
+            elif player_bet == player.chips:
+                all_in = True
 
             # -------------------------
             # DEALER SHUFFLE
@@ -105,12 +102,21 @@ def run_black_jack():
             print(f"[H] Hit\t\t\t\t[S] Stand")
             print("================================================================")
 
-
+            player_bust = False
+            dealer_bust = False
+            player_blackjack = False
+            dealer_blackjack = False
             while True:
                 if player.playerhand.hand[0] + player.playerhand.hand[1] == 21:
                     print("$$$$--  PLAYER BLACKJACK  --$$$$")
+                    print("==================================")
                     hit_or_stand = "S"
-                    blackjack = True
+                    player_blackjack = True
+                elif player.get_player_hand() == 21:
+                    print("==================")
+                    print("Player got 21")
+                    print("==================")
+                    hit_or_stand = "S"
                 else:
                     print()
                     hit_or_stand = input("Hit or stand?: ")
@@ -127,45 +133,58 @@ def run_black_jack():
                         time.sleep(1.5)
                         print()
                         print("============\nPLAYER BUST\nHouse wins\n============\n")
+                        player_bust = True
                         break
                     else:
                         continue
 
-                if hit_or_stand.upper() == 'S' or hit_or_stand.upper() == "STAND":
+
+                elif hit_or_stand.upper() == 'S' or hit_or_stand.upper() == "STAND":
                     dealer.show_dealer_hand()
+                    while True:
+                        if dealer.dealerhand.hand[0] + dealer.dealerhand.hand[1] == 21:
+                            print("================================================================")
+                            print("Dealer has natural BLACKJACK")
+                            print("================================================================")
+                            dealer_blackjack = True
+                            break
 
-                    if dealer.get_dealer_hand() == 21:
-                        print("================================================================")
-                        print("Dealer has BLACKJACK")
-                        print("================================================================")
+                        if dealer.get_dealer_hand() == 21:
+                            print("================================================================")
+                            print("Dealer has 21")
+                            print("================================================================")
+                            break
 
-                    elif dealer.get_dealer_hand() >= 17:
-                        pass
+                        elif dealer.get_dealer_hand() >= 17:
+                            print()
+                            print(f"Dealer stands with {dealer.get_dealer_hand()}")
+                            print("=========================")
+                            break
 
-                    elif dealer.get_dealer_hand() <= 16:
-                        while True:
+                        elif dealer.get_dealer_hand() <= 16:
                             time.sleep(1.5)
                             card = dealer.add_to_hand(deck)
                             print("================================================================")
-                            print(f"DEALER draws {card} - total: {dealer.get_dealer_hand()}")
+                            print(f"DEALER draws [{card}]   --   total: {dealer.get_dealer_hand()}")
                             print("================================================================")
-                            if dealer.get_dealer_hand() <= 16:
-                                continue
-                            elif dealer.get_dealer_hand() > 21:
+
+                            if dealer.get_dealer_hand() > 21:
                                 time.sleep(1.5)
                                 print("============\nHouse BUST\nPlayer wins\n============\n")
+                                dealer_bust = True
                                 time.sleep(1.5)
-                                break
 
-                            elif dealer.get_dealer_hand() >= 17:
-                                pass
+                                break
 
 
                 else:
                     print("-Invalid command.")
 
+
                 print()
-                print()
+                print("==================")
+                print("Round concluded")
+                print("==================")
                 time.sleep(1.5)
                 player.show_hand()
                 print("-------------------------------")
@@ -174,35 +193,54 @@ def run_black_jack():
                 print()
                 print("==================")
                 time.sleep(1.5)
-                if player.get_player_hand() > dealer.get_dealer_hand() and dealer.get_dealer_hand() < 21:
-                    if blackjack:
-                        print(f"Player WINS with {player.get_player_hand()}")
-                        print(f"Payout is {player_bet * 4}")
-                        print("============================")
-                        player.chips = int(player.chips) + (player_bet * 4)
+                print()
 
-                    else:
-                        print(f"Player WINS with {player.get_player_hand()}")
-                        print(f"Payout is {player_bet * 2}")
-                        print("============================")
-                        player.chips = int(player.chips) + (player_bet * 2)
+            if dealer_bust == True and player_bust == False:
+                if player_blackjack:
+                    print(f"Player WINS with natural blackjack: {player.get_player_hand()}")
+                    print(f"Payout is {player_bet * 3}")
+                    print("============================")
+                    player.chips = int(player.chips) + (player_bet * 3)
+
+                else:
+                    print(f"Player WINS with {player.get_player_hand()}")
+                    print(f"Payout is {player_bet * 2}")
+                    print("============================")
+                    player.chips = int(player.chips) + (player_bet * 2)
+
+            elif dealer_bust == False and player_bust == False:
+                if player_blackjack == True and dealer.get_dealer_hand() <= 21:
+                    print(f"Player WINS with natural blackjack: {player.get_player_hand()}")
+                    print(f"Payout is {player_bet * 3}")
+                    print("============================")
+                    player.chips = int(player.chips) + (player_bet * 3)
+
+                elif player.get_player_hand() > dealer.get_dealer_hand():
+                    print(f"Player WINS with {player.get_player_hand()}")
+                    print(f"Payout is {player_bet * 2}")
+                    print("============================")
+                    player.chips = int(player.chips) + (player_bet * 2)
 
                 elif player.get_player_hand() == dealer.get_dealer_hand():
                     print(f"__PUSH__, with Player: {player.get_player_hand()} and Dealer: {dealer.get_dealer_hand()} ")
                     print("Bet returned")
                     print("============================")
-                    player.chips = int(player.chips) + player_bet
+                    player.chips = player_bet + player.chips
 
                 else:
                     print(f"Dealer wins with {dealer.get_dealer_hand()}")
                     print("============================")
 
-                break
+            elif player_bust == True and dealer_bust == False:
+                print(f"Dealer wins with {dealer.get_dealer_hand()}")
+                print("============================")
+
+
 
             time.sleep(1.5)
             print()
             print()
-            print(f"You have {player.chips} chips left")
+            print(f"You have {player.chips} chips")
             print("Do you wish to play another hand?")
             print("================================================================")
             print(f"[Y] Yes\t\t\t\t[N] No")
@@ -210,6 +248,8 @@ def run_black_jack():
             while True:
                 go_again = input("Y/N: ")
                 if go_again.upper() == "Y":
+                    player.new_round()
+                    dealer.new_round()
                     print("================================================================")
                     break
                 if go_again.upper() == "N":
