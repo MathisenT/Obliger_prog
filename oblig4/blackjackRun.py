@@ -134,7 +134,7 @@ def run_black_jack():
                     continue
 
                 if hit_or_stand.upper() == 'H' or hit_or_stand.upper() == "HIT":
-                    time.sleep(1.5)
+                    time.sleep(1.1)
                     print("================================================================\n")
                     print(f"you draw {player.hit(deck)}\n")
                     print("================================================================")
@@ -234,9 +234,9 @@ def run_black_jack():
                     print("============================")
                     player.chips = player_bet + player.chips
 
-                else:
-                    print(f"Dealer wins with {dealer.get_dealer_hand()}")
-                    print("============================")
+            else:
+                print(f"Dealer wins with {dealer.get_dealer_hand()}")
+                print("============================")
 
 
 
