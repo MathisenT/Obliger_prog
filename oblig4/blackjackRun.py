@@ -286,12 +286,5 @@ def run_black_jack():
                     continue
 
 
-
-
-
-
-
-
-
 if __name__ == "__main__":
     run_black_jack()
