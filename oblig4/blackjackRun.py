@@ -247,8 +247,19 @@ def run_black_jack():
 
 
 
-
-
+            if player.chips == 0:
+                print("=========================================")
+                print("You have 0 chips left")
+                print("Do you wish to buy more chips?")
+                again_input = input("Y/N: ")
+                if "Y" in again_input.upper():
+                    break
+                elif "N" in again_input.upper():
+                    print("Thank you for playing! Welcome back!")
+                    exit()
+                else:
+                    print("Thank you for playing! Welcome back!")
+                    exit()
             time.sleep(1.5)
             print()
             print()
