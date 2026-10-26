@@ -52,6 +52,7 @@ def run_black_jack():
 
                 if player_bet.lower() == "all in":
                     all_in = True
+                    player_bet = player.chips
                     break
                 if player_bet.isdigit():
                     player_bet = int(player_bet)
@@ -161,12 +162,14 @@ def run_black_jack():
                             print("Dealer has natural BLACKJACK")
                             print("================================================================")
                             dealer_blackjack = True
+                            time.sleep(1.3)
                             break
 
                         if dealer.get_dealer_hand() == 21:
                             print("================================================================")
                             print("Dealer has 21")
                             print("================================================================")
+                            time.sleep(1.3)
                             break
 
                         elif dealer.get_dealer_hand() >= 17:
@@ -181,6 +184,7 @@ def run_black_jack():
                             print("================================================================")
                             print(f"DEALER draws [{card}]   --   total: {dealer.get_dealer_hand()}")
                             print("================================================================")
+                            time.sleep(0.7)
 
                             if dealer.get_dealer_hand() > 21:
                                 time.sleep(1.5)
