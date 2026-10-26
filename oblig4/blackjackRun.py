@@ -76,12 +76,7 @@ def run_black_jack():
 
 
 
-            # -------------------------
-            # DEALER SHUFFLE
-            # ------------------------
-            deck.shuffle_deck()
-            deck.shuffle_deck()
-            deck.shuffle_deck()
+
 
             if all_in == True:
                 print(f"\t\t$$--  {player_name} went all in, with {player.chips}.  --$$")
@@ -96,6 +91,14 @@ def run_black_jack():
             print("\t\t$$-- No more bets. Good luck! --$$")
             print()
             print("================================================================")
+            # -------------------------
+            # DEALER SHUFFLE
+            # ------------------------
+            deck.shuffle_deck()
+            deck.shuffle_deck()
+            deck.shuffle_deck()
+            print("\t\t    ----- Dealer shuffling cards -----")
+            time.sleep(2)
             print()
             print("\t\t         ---- Dealing cards ----")
             print()
