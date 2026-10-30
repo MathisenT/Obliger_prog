@@ -1,6 +1,4 @@
-from turtledemo.round_dance import stop
-import card_handler
-from card_handler import *
+from throwaway.card_handler import *
 
 class Player:
     def __init__(self, user_input):

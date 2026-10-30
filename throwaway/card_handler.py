@@ -4,7 +4,7 @@ import random
 class Deck:
     def __init__(self):
         self.deck = []
-        with open("deck_of_cards.json", "r") as file:
+        with open("../oblig4/modules/deck_of_cards.json", "r") as file:
             data = json.load(file)
         for element in data:
             self.deck.append(Card(element, data[element]))

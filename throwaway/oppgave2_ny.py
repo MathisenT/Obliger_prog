@@ -4,7 +4,7 @@ import json
 
 
 deck = []
-with open('../oblig4/deck_of_cards.json', 'r') as file:
+with open('../oblig4/modules/deck_of_cards.json', 'r') as file:
     data = json.load(file)
     for element in data:
         deck.append(Card(element, data[element]))

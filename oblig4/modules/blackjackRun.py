@@ -1,10 +1,8 @@
-from modules import *
-from card_handler import *
-from player_dealer_handler import*
-import card_handler
-import player_dealer_handler
+from .misc import banner, deal_card_to_start
+from .classes import *
 import time
-import modules
+
+
 
 def run_black_jack():
     banner()
@@ -221,6 +219,9 @@ def run_black_jack():
                     print(f"Payout is {player_bet * 2}")
                     print("============================")
                     player.chips = int(player.chips) + (player_bet * 2)
+
+            elif player_blackjack == False and dealer_blackjack == True:
+                print("Dealer wins with blackjack")
 
             elif dealer_bust == False and player_bust == False:
                 if player_blackjack == True and dealer_blackjack == False:
