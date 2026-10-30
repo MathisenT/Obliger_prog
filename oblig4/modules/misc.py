@@ -14,6 +14,9 @@ def banner():
 
         ========================================================================
         """)
+
+# Trekker 2 kort til spiller og dealer, og starter spillet.
+# Litt skøyeraktig formatering og pynt, med litt delay for å simulere mennskelig interaksjon.
 def deal_card_to_start(player, dealer, deck):
         print(f"\t\t   DEALER:                           PLAYER:")
         player_card1 = player.hit(deck)

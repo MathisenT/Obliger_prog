@@ -7,12 +7,16 @@ import time
 def run_black_jack():
     banner()
 
+    # Velkomstmelding
     player_name = input("\n\t\t-- Hello! What is your name?: ")
     print(f"\t\t$$-- Welcome to the table, {player_name}  --$$")
     print("================================================================")
+
+    # Løkke som styrer spillet
     play_again = True
     while play_again:
 
+        # Validerer input
         player_chips = input("\n-- What is the total value of your chips, today?: ")
         while True:
             if player_chips.isdigit():
@@ -20,8 +24,10 @@ def run_black_jack():
                 break
             player_chips = input("Value must be a number. Try again: ")
 
+        # Oppretter spiller og dealer objekter.
         dealer = Dealer()
         player = Player(player_chips)
+        deck = Deck()
 
         time.sleep(0.5)
         print("\t\t$$--      Value recieved      --$$")
@@ -33,8 +39,11 @@ def run_black_jack():
         another_hand = True
         run = another_hand
         while run:
-            deck = Deck()
+            # Oppretter et nytt Deck når kortstokken nærmer seg 70% oppbrukt
+            if len(deck.deck) < 20:
+                deck = Deck()
 
+            # Variable for å styre all in
             all_in = False
             print("-----------------------------------------------------------------")
             print("\t\t||--        Bets are now open        --||")
@@ -45,9 +54,12 @@ def run_black_jack():
 
             time.sleep(0.6)
             print()
+
+            # Input for bet, med validerings sjekk
             while True:
                 player_bet = input("--  Place your bet: ")
 
+                # Setter bet til totale chips dersom all in
                 if player_bet.lower() == "all in":
                     all_in = True
                     player_bet = player.chips
@@ -58,6 +70,7 @@ def run_black_jack():
                     print("\n\t\t$$-- Bet must be a number. --$$\n")
                     continue
 
+                # Hvis spiller skriver bet tilsvarende all in, regnes dette som all in
                 if player_bet == player.chips:
                     all_in = True
                     break
@@ -76,7 +89,7 @@ def run_black_jack():
 
 
 
-
+            # Print basert på bet
             if all_in == True:
                 print(f"\t\t$$--  {player_name} went all in, with {player.chips}.  --$$")
             else:
@@ -103,6 +116,7 @@ def run_black_jack():
             print()
             time.sleep(2.3)
 
+            # Dealer kort for å starte spillet
             deal_card_to_start(player, dealer, deck)
 
             print()
@@ -111,6 +125,7 @@ def run_black_jack():
             print(f"[H] Hit\t\t\t\t[S] Stand")
             print("================================================================")
 
+            # Booleans som styrer bust og naturlig blackjack
             player_bust = False
             dealer_bust = False
             player_blackjack = False
@@ -193,6 +208,8 @@ def run_black_jack():
                                 break
 
                     break
+
+            # Print som konkluderer runden og viser resultatet.
             print()
             print("==================")
             print("Round concluded")
@@ -207,6 +224,7 @@ def run_black_jack():
             time.sleep(1.5)
             print()
 
+            # Utregning av vinner.
             if dealer_bust == True and player_bust == False:
                 if player_blackjack:
                     print(f"Player WINS with natural blackjack: {player.get_player_hand()}")
@@ -242,12 +260,12 @@ def run_black_jack():
                     print("============================")
                     player.chips = player_bet + player.chips
 
-            else:
-                print(f"Dealer wins with {dealer.get_dealer_hand()}")
-                print("============================")
+                else:
+                    print(f"Dealer wins with {dealer.get_dealer_hand()}")
+                    print("============================")
 
 
-
+            # Om spillers chips er 0 kan spiller velge å "kjøpe" fler, eller avslutte spillet.
             if player.chips == 0:
                 print("=========================================")
                 print("You have 0 chips left")
@@ -269,6 +287,8 @@ def run_black_jack():
             print("================================================================")
             print(f"[Y] Yes\t\t\t\t[N] No")
             print("================================================================")
+
+            # Input sjekk for å spille igjen
             while True:
                 go_again = input("Y/N: ")
                 if go_again.upper() == "Y":
