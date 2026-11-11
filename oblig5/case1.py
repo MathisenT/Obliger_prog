@@ -52,6 +52,7 @@ def print_ware_information(ware):
 
 
 print_ware_information(test)
+print()
 
 # Oppgave 2
 def calculate_average_ware_rating1(ware):
@@ -60,12 +61,14 @@ def calculate_average_ware_rating1(ware):
     except ZeroDivisionError:
         return "No ratings registered on item"
 print(calculate_average_ware_rating1(test2))
+print()
 
 # Oppgave 3
 def get_all_wares_in_stock(all_wares):
     for items in all_wares:
-        print_ware_information(all_wares[items])
-        print()
+        if int(all_wares[items]["number_in_stock"]) > 0:
+            print_ware_information(all_wares[items])
+            print()
 
 get_all_wares_in_stock(inventory)
 
@@ -88,14 +91,32 @@ def add_number_of_ware_to_shopping_cart(ware_key, ware, shopping_cart, number_of
 
     if in_stock == True:
         if ware_key not in shopping_cart:
-            shopping_cart.update[{ware_key:number_of_ware}]
+            #shopping_cart[ware_key] = number_of_ware
+            shopping_cart.update({ware_key:number_of_ware})
             print(f"{number_of_ware} {ware_key} added to cart!")
         else:
-            updated_key_value = (inventory.get(ware_key,0) + number_of_ware)
-            shopping_cart.update[{ware_key:updated_key_value}]
+            updated_key_value = (shopping_cart.get(ware_key,0) + number_of_ware)
+            #shopping_cart[ware_key] = updated_key_value
+            shopping_cart.update({ware_key:updated_key_value})
+            print(f"Number of {ware_key} in cart updated to {updated_key_value}")
 
 
 
 add_number_of_ware_to_shopping_cart("amd_processor",
 inventory["amd_processor"], cart)
+add_number_of_ware_to_shopping_cart("amd_processor",
+inventory["amd_processor"], cart)
+add_number_of_ware_to_shopping_cart("playstation_5",
+inventory["amd_processor"], cart, 2)
 print(cart)
+
+# Oppgave 6
+def calculate_shopping_cart_price(shopping_cart, all_wares, tax=1.25):
+    total_value_cart = 0
+    for item in shopping_cart:
+        for number in shopping_cart.get(range(int(item))):
+            total_value_cart += all_wares[number]["price"] * tax
+
+    return total_value_cart
+
+print(calculate_shopping_cart_price(cart, inventory))
