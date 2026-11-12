@@ -107,15 +107,18 @@ inventory["amd_processor"], cart)
 add_number_of_ware_to_shopping_cart("amd_processor",
 inventory["amd_processor"], cart)
 add_number_of_ware_to_shopping_cart("playstation_5",
-inventory["amd_processor"], cart, 2)
+inventory["playstation_5"], cart, 2)
+add_number_of_ware_to_shopping_cart("hdmi_cable",
+inventory["hdmi_cable"], cart, 3)
 print(cart)
 
 # Oppgave 6
 def calculate_shopping_cart_price(shopping_cart, all_wares, tax=1.25):
     total_value_cart = 0
-    for item in shopping_cart:
-        for number in shopping_cart.get(range(int(item))):
-            total_value_cart += all_wares[number]["price"] * tax
+    for key,value in shopping_cart.items():
+        number_of_item_in_cart = int(value)
+        for number in range(number_of_item_in_cart):
+            total_value_cart += all_wares[key]["price"] * tax
 
     return total_value_cart
 
