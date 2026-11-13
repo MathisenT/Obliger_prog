@@ -1,33 +1,7 @@
 from datetime import date
-car_register = {
-    "toyotaBZ4X": {
-        "brand": "Toyota",
-        "model": "Corolla",
-        "price": 96_000,
-        "year": 2012,
-        "month": 8,
-        "new": False,
-        "km": 163_000
-    },
-    "pugeot408": {
-        "brand": "Pugeot",
-        "model": "408",
-        "price": 330_000,
-        "year": 2019,
-        "month": 1,
-        "new": False,
-        "km": 40_000
-    },
-    "audiRS3": {
-        "brand": "Audi",
-        "model": "RS3",
-        "price": 473_000,
-        "year": 2022,
-        "month": 2,
-        "new": True,
-        "km": 0
-    },
-}
+
+# Med såpass predefinerte rammer fra oppgave, føler jeg koden snakker for seg selv, så jeg valgte
+# å ikke skrive kommentarer.
 
 # ---------------
 # oppg 1
@@ -40,7 +14,7 @@ def print_car_information(car):
           f"Model: {car["model"]}\n"
           f"Price: {car["price"]}\n"
           f"Manufactured: {car["year"]}-{car["month"]}\n"
-          f"Condition: {condition}"
+          f"Condition: {condition}\n"
           f"Km: {car["km"]}")
 
 
@@ -70,58 +44,67 @@ def create_car(all_registered_cars,brand, model, price, year,
     # else:
     all_registered_cars.update({car_model:car_info})
 
-    return {car_model: car_info}
+    return car_info
 
 
 # ---------------
 # oppg 3
-def get_car_age(all_registered_cars, car_key):
+def get_car_age(car):
     current_date = date.today()
-    return current_date.year - all_registered_cars[car_key]["year"]
+    return current_date.year - car["year"]
 
 # ---------------
 # oppg 4
-def rent_car_monthly(all_registered_cars, car_key):
+def rent_car_monthly_price(car):
     new_car_tax = 1000
 
-    monthly_cost_to_rent = round((all_registered_cars[car_key]["price"] / 12), 2)
+    monthly_cost_to_rent = round((car["price"] * 0.4 / 12), 2)
 
-    if all_registered_cars[car_key]["new"]:
+    if car["new"]:
         monthly_cost_to_rent += new_car_tax
 
     return monthly_cost_to_rent
 
 # ---------------
 # oppg 5
-def next_eu_control(all_registered_cars, car_key):
-    manufacturing_year = int(all_registered_cars[car_key]["year"])
-    manufacturing_month = all_registered_cars[car_key]["month"]
+def next_eu_control(car):
+    manufacturing_year = int(car["year"])
+    manufacturing_month = car["month"]
 
     eu_control_interval = 2
-    next_check = manufacturing_year + eu_control_interval
-    return f"{next_check}-{manufacturing_month}-1"
+    next_check = date(manufacturing_year + eu_control_interval, manufacturing_month, 1)
+
+    while next_check < date.today():
+        next_check = date(next_check.year + eu_control_interval, manufacturing_month, 1)
+
+    return next_check
 
 # ---------------
 # oppg 6
-def calculate_total_price(all_registered_cars, car_key):
-    current_date = date.today()
-    car_age = current_date.year - all_registered_cars[car_key]["year"]
+def calculate_total_price(car):
+    car_age = get_car_age(car)
 
+    car_fees = {
+        "new": 10783,
+        "0-3": 6681,
+        "4-11": 4034,
+        "12-29": 1729,
+        "30+": 0
+    }
 
-    if all_registered_cars[car_key]["new"]:
-        car_tax = 10783
+    if car["new"]:
+        car_tax = car_fees["new"]
     elif car_age <= 3:
-        car_tax = 6681
+        car_tax = car_fees["0-3"]
     elif 4 <= car_age <= 11:
-        car_tax = 4034
+        car_tax = car_fees["4-11"]
     elif 12 <= car_age <=29:
-        car_tax = 1729
+        car_tax = car_fees["12-29"]
     elif car_age >= 30:
-        car_tax = 0
+        car_tax = car_fees["30+"]
 
-    return all_registered_cars[car_key]["price"] + car_tax
+    return car["price"] + car_tax
 
-print(calculate_total_price(car_register, "audiRS3"))
 
 # ---------------
 # oppg 7
@@ -136,58 +119,22 @@ class Car:
         self.km = km
 
 
-    # Jeg inkluderte metodene jeg mener er nyttig, da de henter ut informasjon om objektene, og er
-    # funksjonalitet som kun trenger å behandles lokalt innad i klasse strukturen.
-
     def print_car_information(self):
-        if self.new:
-            condition = "New"
-        else:
-            condition = "Used"
-        print(f"Brand: {self.brand}\n"
-              f"Model: {self.model}\n"
-              f"Price: {self.price}\n"
-              f"Manufactured: {self.year}-{self.month}\n"
-              f"Condition: {condition}"
-              f"Km: {self.km}")
+        pass
 
     def get_car_age(self):
-        current_date = date.today()
-        return current_date.year - self.year
+        pass
 
-    def rent_car_monthly(self):
-        new_car_tax = 1000
-        monthly_cost_to_rent = round((self.price / 12), 2)
-
-        if self.new:
-            monthly_cost_to_rent += new_car_tax
-
-        return monthly_cost_to_rent
-
+    def rent_car_monthly_price(self):
+        pass
 
     def next_eu_control(self):
-        manufacturing_year = int(self.year)
-        manufacturing_month = self.month
-
-        eu_control_interval = 2
-        next_check = manufacturing_year + eu_control_interval
-        return f"{next_check}-{manufacturing_month}-1"
-
+        pass
 
     def calculate_total_price(self):
-        current_date = date.today()
-        car_age = current_date.year - self.year
+        pass
 
-        if self.new:
-            car_tax = 10783
-        elif car_age <= 3:
-            car_tax = 6681
-        elif 4 <= car_age <= 11:
-            car_tax = 4034
-        elif 12 <= car_age <= 29:
-            car_tax = 1729
-        elif car_age >= 30:
-            car_tax = 0
-
-        return self.price + car_tax
+# Jeg har inkludert metodene som henter ut og behandler informasjon om en enkelt bil, som i klassen vil bli et
+# objekt av klassen Car. Disse metodene passer naturlig i klassen, da de i stedet for å trenge tilgang til
+# dictionaries, får nødvendig data rett fra klassens attributter.
 
