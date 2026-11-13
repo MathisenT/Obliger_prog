@@ -1,4 +1,4 @@
-import webshop as ws
+import webshop_frontend as ws
 from wallet import Wallet
 all_wares = {
 "amd_processor": {

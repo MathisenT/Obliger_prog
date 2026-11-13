@@ -1,24 +1,4 @@
 
-
-test = {
-
-    "name": "AMD Ryzen 9 5900X Processor",
-
-    "price": 5590.0,
-
-    "number_in_stock": 50,
-
-    "ratings": [4.5, 4.0, 5.0, 5.0, 4.5, 3.0],
-
-    "description": "All the cores and threads you'll need!"
-
-}
-
-test2 = {
-    "ratings": []
-}
-
-
 inventory = {
     "amd_processor": {
         "name": "AMD Ryzen 9 5900X Processor",
@@ -43,7 +23,8 @@ inventory = {
     }
 }
 
-# Oppgave 1
+# ---------------
+# Oppg 1
 def print_ware_information(ware):
     print(f"Name: {ware["name"]}"
           f"\nPrice: {ware["price"]}"
@@ -51,28 +32,29 @@ def print_ware_information(ware):
           f"\nDescription: {ware["description"]}")
 
 
-print_ware_information(test)
-print()
-
-# Oppgave 2
-def calculate_average_ware_rating1(ware):
+# ---------------
+# Oppg 2
+def calculate_average_ware_rating(ware):
     try:
         return round(sum(ware["ratings"]) / len(ware["ratings"]), 1)
     except ZeroDivisionError:
         return "No ratings registered on item"
-print(calculate_average_ware_rating1(test2))
-print()
 
-# Oppgave 3
+
+
+# ---------------
+# Oppg 3
 def get_all_wares_in_stock(all_wares):
-    for items in all_wares:
-        if int(all_wares[items]["number_in_stock"]) > 0:
-            print_ware_information(all_wares[items])
-            print()
+    all_wares_in_stock = {}
+    all_wares_in_stock.update(all_wares.items())
+    print(all_wares_in_stock)
+    return all_wares_in_stock
 
-get_all_wares_in_stock(inventory)
 
-# Oppgave 4
+
+
+# ---------------
+# Oppg 4
 def is_number_of_ware_in_stock(ware, number_of_ware):
     if ware["number_in_stock"] >= number_of_ware:
         return True
@@ -80,16 +62,19 @@ def is_number_of_ware_in_stock(ware, number_of_ware):
         return False
 
 
-# Oppgave 5
-cart = {}
+
+# ---------------
+# Oppg 5
 def get_total_stock_item(ware):
     return ware["number_in_stock"]
 
 
 def add_number_of_ware_to_shopping_cart(ware_key, ware, shopping_cart, number_of_ware=1):
+
     in_stock = is_number_of_ware_in_stock(ware, number_of_ware)
 
-    if in_stock == True:
+
+    if in_stock == True and number_of_ware <= ware_key["number_in_stock"]:
         if ware_key not in shopping_cart:
             #shopping_cart[ware_key] = number_of_ware
             shopping_cart.update({ware_key:number_of_ware})
@@ -100,18 +85,11 @@ def add_number_of_ware_to_shopping_cart(ware_key, ware, shopping_cart, number_of
             shopping_cart.update({ware_key:updated_key_value})
             print(f"Number of {ware_key} in cart updated to {updated_key_value}")
 
+    if in_stock == True and number_of_ware > ware_key["number_in_stock"]:
+        shopping_cart.update({ware_key:ware_key["numer_in_stock"]})
 
 
-add_number_of_ware_to_shopping_cart("amd_processor",
-inventory["amd_processor"], cart)
-add_number_of_ware_to_shopping_cart("amd_processor",
-inventory["amd_processor"], cart)
-add_number_of_ware_to_shopping_cart("playstation_5",
-inventory["playstation_5"], cart, 2)
-add_number_of_ware_to_shopping_cart("hdmi_cable",
-inventory["hdmi_cable"], cart, 3)
-print(cart)
-
+# ---------------
 # Oppgave 6
 def calculate_shopping_cart_price(shopping_cart, all_wares, tax=1.25):
     total_value_cart = 0
@@ -121,5 +99,3 @@ def calculate_shopping_cart_price(shopping_cart, all_wares, tax=1.25):
             total_value_cart += all_wares[key]["price"] * tax
 
     return total_value_cart
-
-print(calculate_shopping_cart_price(cart, inventory))

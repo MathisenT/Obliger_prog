@@ -29,10 +29,7 @@ car_register = {
     },
 }
 
-NEW_CAR_REGISTRATION_FEE = 8745
-RENT_CAR_PERCENTAGE = 0.4
-RENT_NEW_CAR__FEE = 1000
-
+# ---------------
 # oppg 1
 def print_car_information(car):
     if car["new"]:
@@ -47,6 +44,7 @@ def print_car_information(car):
           f"Km: {car["km"]}")
 
 
+# ---------------
 # oppg 2
 def create_car(all_registered_cars,brand, model, price, year,
                month, new=False, km=0):
@@ -55,23 +53,33 @@ def create_car(all_registered_cars,brand, model, price, year,
     car_info = {"brand": brand, "model": model, "price": price, "year": year,
                 "month": month, "new": new, "km": km}
 
-    duplicate_car_mark = 2
-    if car_model in all_registered_cars:
-        car_model = f"{car_model}-{duplicate_car_mark}"
-        all_registered_cars[car_model].update(car_info)
-        duplicate_car_mark += 1
+# ville ha en måte å håndtere duplikater av samme modell på,
+# uten at nøkkel verdien bare ble overskrevet.
+# Dette introduserte imidlertid en rekke andre problemer med resten av oppgavekoden, så kommenterer det ut.
 
-    else:
-        all_registered_cars.update({car_model:car_info})
+    # if car_model in all_registered_cars:
+
+        # if isinstance(all_registered_cars[car_model], list):
+        #     all_registered_cars[car_model].append(car_info)
+        # else:
+            # temp_list = []
+            # temp_list.append(all_registered_cars[car_model])
+            # temp_list.append(car_info)
+            # all_registered_cars[car_model] = temp_list
+
+    # else:
+    all_registered_cars.update({car_model:car_info})
 
     return {car_model: car_info}
 
 
+# ---------------
 # oppg 3
 def get_car_age(all_registered_cars, car_key):
     current_date = date.today()
     return current_date.year - all_registered_cars[car_key]["year"]
 
+# ---------------
 # oppg 4
 def rent_car_monthly(all_registered_cars, car_key):
     new_car_tax = 1000
@@ -83,6 +91,7 @@ def rent_car_monthly(all_registered_cars, car_key):
 
     return monthly_cost_to_rent
 
+# ---------------
 # oppg 5
 def next_eu_control(all_registered_cars, car_key):
     manufacturing_year = int(all_registered_cars[car_key]["year"])
@@ -92,6 +101,7 @@ def next_eu_control(all_registered_cars, car_key):
     next_check = manufacturing_year + eu_control_interval
     return f"{next_check}-{manufacturing_month}-1"
 
+# ---------------
 # oppg 6
 def calculate_total_price(all_registered_cars, car_key):
     current_date = date.today()
@@ -113,6 +123,7 @@ def calculate_total_price(all_registered_cars, car_key):
 
 print(calculate_total_price(car_register, "audiRS3"))
 
+# ---------------
 # oppg 7
 class Car:
     def __init__(self, brand, model, price, year, month, new=False, km = 0):
@@ -123,6 +134,10 @@ class Car:
         self.month = month
         self.new = new
         self.km = km
+
+
+    # Jeg inkluderte metodene jeg mener er nyttig, da de henter ut informasjon om objektene, og er
+    # funksjonalitet som kun trenger å behandles lokalt innad i klasse strukturen.
 
     def print_car_information(self):
         if self.new:
@@ -135,7 +150,6 @@ class Car:
               f"Manufactured: {self.year}-{self.month}\n"
               f"Condition: {condition}"
               f"Km: {self.km}")
-
 
     def get_car_age(self):
         current_date = date.today()
